@@ -1,5 +1,6 @@
-import { Component, signal } from '@angular/core';
+import { Component, inject, signal } from '@angular/core';
 import { RouterOutlet } from '@angular/router';
+import { AppService } from './app.service';
 
 @Component({
   selector: 'app-root',
@@ -8,5 +9,20 @@ import { RouterOutlet } from '@angular/router';
   styleUrl: './app.css'
 })
 export class App {
-  protected readonly title = signal('loginAppWithMSAL');
+  isLoggedIn = signal<boolean>(false);
+  appService = inject(AppService);
+
+  constructor() {
+    if (this.appService.isAuthenticated()) {
+      this.isLoggedIn.set(true);
+    }
+  }
+
+  signIn() {
+    this.appService.login();
+  }
+
+  signOut() {
+    this.appService.logout();
+  }
 }
